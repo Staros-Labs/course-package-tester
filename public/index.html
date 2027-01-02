@@ -306,6 +306,24 @@
       background: #fff;
       box-shadow: inset 0 0 0 1px rgba(55,65,102,0.08);
     }
+    .jump { display: none; }
+    @media (max-width: 733px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 10px;
+        gap: 12px;
+      }
+      .main-top { flex-wrap: wrap; }
+      .frame-wrap { padding: 6px; }
+      .launch-meta, .stat, .row > div { overflow-wrap: anywhere; min-width: 0; }
+      .jump {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--navy);
+        font-weight: 700;
+      }
+    }
   </style>
 </head>
 <body>
@@ -379,6 +397,7 @@
         </div>
         <div class="actions">
           <button class="primary" id="launchBtn">Launch Course</button>
+          <a class="jump" href="#preview">Go to preview</a>
           <button class="secondary" id="resetBtn">Reset Log</button>
           <button class="secondary" id="reportBtn">Tester Report</button>
           <button class="secondary" id="diagnosticsBtn">Diagnostics</button>
@@ -433,13 +452,14 @@
       </div>
     </aside>
 
-    <main class="panel main">
+    <main class="panel main" id="preview" tabindex="-1">
       <div class="main-top">
         <div class="launch-meta">
           <strong id="launchTitle">No course loaded</strong>
           <span id="launchPath">Select a course and launch it in the tester.</span>
         </div>
         <div class="badge" id="launchModeBadge">Idle</div>
+        <a class="jump" href="#launchBtn">Back to launch controls</a>
       </div>
       <div class="frame-wrap">
         <iframe id="courseFrame" title="course package preview"></iframe>

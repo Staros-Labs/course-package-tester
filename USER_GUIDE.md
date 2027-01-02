@@ -20,6 +20,8 @@ The current v1.1.0 Windows release is unsigned. Windows may show a publisher or 
 6. Choose a launch mode.
 7. Click `Launch Course`.
 
+In a narrow window, the preview moves below the controls and logs. Select `Go to preview` to skip the logs. Select `Back to launch controls` to change settings or export a report. Resizing the window does not change the launch mode.
+
 Do not move `CoursePackageTester.exe` out of the extracted folder. It needs the supporting files next to it.
 
 ## Zip Import
